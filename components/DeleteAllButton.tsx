@@ -33,15 +33,17 @@ export default function DeleteAllButton() {
   }
 
   return (
-    <div className="mt-10 border-t pt-6">
+    <div className="mt-10 border-t border-line pt-6">
       <button
         onClick={handleDelete}
         disabled={loading}
-        className="text-sm text-red-600 hover:underline disabled:opacity-60"
+        className="text-sm text-red-600 hover:underline disabled:opacity-60 dark:text-red-400"
       >
         {loading ? "Menghapus..." : "Hapus semua data saya"}
       </button>
-      {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+      {error && (
+        <p className="mt-2 text-sm text-red-600 dark:text-red-400">{error}</p>
+      )}
     </div>
   );
 }

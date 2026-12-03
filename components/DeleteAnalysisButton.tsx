@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Loader2, Trash2 } from "lucide-react";
+import { btnDanger } from "@/lib/ui";
 
 export default function DeleteAnalysisButton({ id }: { id: string }) {
   const router = useRouter();
@@ -29,14 +31,17 @@ export default function DeleteAnalysisButton({ id }: { id: string }) {
 
   return (
     <div>
-      <button
-        onClick={handleDelete}
-        disabled={loading}
-        className="rounded-lg border border-red-300 px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50 disabled:opacity-60"
-      >
+      <button onClick={handleDelete} disabled={loading} className={btnDanger}>
+        {loading ? (
+          <Loader2 className="h-4 w-4 animate-spin" />
+        ) : (
+          <Trash2 className="h-4 w-4" />
+        )}
         {loading ? "Menghapus..." : "Hapus analisis"}
       </button>
-      {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
+      {error && (
+        <p className="mt-2 text-sm text-red-600 dark:text-red-400">{error}</p>
+      )}
     </div>
   );
 }

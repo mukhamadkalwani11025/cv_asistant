@@ -1,8 +1,10 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { getSession } from "@/lib/session";
+import { card } from "@/lib/ui";
 import type { CvAnalysis } from "@/lib/ai";
 import AnalysisResult from "@/components/AnalysisResult";
 import CoverLetterPanel from "@/components/CoverLetterPanel";
@@ -29,9 +31,9 @@ async function Detail({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <div className="space-y-6">
-      <p className="text-sm text-gray-500">{dateFormat.format(analysis.createdAt)}</p>
+      <p className="text-sm text-subtle">{dateFormat.format(analysis.createdAt)}</p>
 
-      <section className="rounded-xl bg-white p-6 shadow-sm">
+      <section className={card}>
         <AnalysisResult
           score={analysis.score}
           summary={result.summary}
@@ -41,13 +43,15 @@ async function Detail({ params }: { params: Promise<{ id: string }> }) {
         />
       </section>
 
-      <section className="rounded-xl bg-white p-6 shadow-sm">
+      <section className={card}>
         <CoverLetterPanel id={analysis.id} initialLetter={analysis.coverLetter} />
       </section>
 
-      <details className="rounded-xl bg-white p-6 shadow-sm">
-        <summary className="cursor-pointer font-semibold">Deskripsi lowongan</summary>
-        <p className="mt-3 whitespace-pre-wrap text-sm text-gray-700">
+      <details className={`${card} group`}>
+        <summary className="cursor-pointer text-sm font-semibold uppercase tracking-wide text-subtle">
+          Deskripsi lowongan
+        </summary>
+        <p className="mt-3 whitespace-pre-wrap text-sm text-muted">
           {analysis.jobText}
         </p>
       </details>
@@ -63,16 +67,18 @@ export default function HistoryDetailPage({
   params: Promise<{ id: string }>;
 }) {
   return (
-    <main className="min-h-screen bg-gray-50 text-gray-900">
-      <div className="mx-auto max-w-3xl px-4 py-10">
-        <Link href="/history" className="text-sm text-blue-600 hover:underline">
-          ← Kembali ke riwayat
-        </Link>
-        <h1 className="mb-4 mt-2 text-3xl font-bold">Detail analisis</h1>
-        <Suspense fallback={<p className="text-gray-500">Memuat...</p>}>
-          <Detail params={params} />
-        </Suspense>
-      </div>
+    <main className="mx-auto max-w-3xl px-4 py-10">
+      <Link
+        href="/history"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-text hover:underline"
+      >
+        <ArrowLeft className="h-4 w-4" />
+        Kembali ke riwayat
+      </Link>
+      <h1 className="mb-6 mt-2 text-3xl font-bold tracking-tight">Detail analisis</h1>
+      <Suspense fallback={<p className="text-subtle">Memuat...</p>}>
+        <Detail params={params} />
+      </Suspense>
     </main>
   );
 }

@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { Check, Copy, Loader2, Mail } from "lucide-react";
+import { btnPrimary, btnSecondary, inputBase } from "@/lib/ui";
 
 export default function CoverLetterPanel({
   id,
@@ -42,20 +44,25 @@ export default function CoverLetterPanel({
 
   return (
     <div>
-      <h3 className="mb-2 font-semibold">Surat lamaran</h3>
+      <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-subtle">
+        Surat lamaran
+      </h3>
 
       {!letter && (
-        <button
-          onClick={generate}
-          disabled={loading}
-          className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
-        >
+        <button onClick={generate} disabled={loading} className={btnPrimary}>
+          {loading ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : (
+            <Mail className="h-4 w-4" />
+          )}
           {loading ? "Membuat surat..." : "Buat surat lamaran"}
         </button>
       )}
 
       {error && (
-        <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>
+        <p className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">
+          {error}
+        </p>
       )}
 
       {letter && (
@@ -64,14 +71,21 @@ export default function CoverLetterPanel({
             value={letter}
             onChange={(e) => setLetter(e.target.value)}
             rows={14}
-            className="w-full rounded-lg border border-gray-300 p-3 text-sm leading-relaxed outline-none focus:border-blue-500"
+            className={`${inputBase} leading-relaxed`}
           />
-          <button
-            onClick={copy}
-            className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
-          >
-            {copied ? "Tersalin!" : "Salin surat"}
-          </button>
+          <div className="flex flex-wrap items-center gap-3">
+            <button onClick={copy} className={btnSecondary}>
+              {copied ? (
+                <Check className="h-4 w-4" />
+              ) : (
+                <Copy className="h-4 w-4" />
+              )}
+              {copied ? "Tersalin!" : "Salin surat"}
+            </button>
+            <p className="text-xs text-subtle">
+              Periksa dan ganti bagian dalam [kurung siku] sebelum dikirim.
+            </p>
+          </div>
         </div>
       )}
     </div>
