@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export const metadata = { title: "Kebijakan Privasi | Asisten CV" };
 
-const CONTACT_EMAIL = "ganti-dengan-emailmu@contoh.com";
+const CONTACT_EMAIL = "mukhamadkalwani1@gmail.com";
 
 export default function PrivacyPage() {
   return (
