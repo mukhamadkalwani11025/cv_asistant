@@ -156,8 +156,16 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="border-t border-line bg-surface">
-        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-4 py-6 text-sm text-subtle sm:flex-row">
-          <p>© 2026 Asisten CV</p>
+        <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-4 py-6 text-sm text-subtle sm:flex-row">
+          <p>© Asisten CV</p>
+          <nav className="flex gap-4">
+            <Link href="/privacy" className="hover:text-foreground">
+              Kebijakan Privasi
+            </Link>
+            <Link href="/terms" className="hover:text-foreground">
+              Syarat Layanan
+            </Link>
+          </nav>
           <p>
             Dibuat oleh{" "}
             <a
